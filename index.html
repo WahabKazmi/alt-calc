@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alt Coin ATH Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-gray-50 text-gray-900">
+    <main class="max-w-2xl mx-auto p-6">
+      <section class="mb-8">
+        <h1 class="text-2xl font-bold mb-2">ATH Market Cap & Gain Calculator</h1>
+        <p class="text-sm text-gray-600">Enter the circulating supply, all-time high (ATH) price, and current price.</p>
+      </section>
+
+      <section class="bg-white shadow-sm ring-1 ring-gray-200 rounded-lg p-6">
+        <form id="calc-form" class="grid grid-cols-1 gap-5">
+          <div>
+            <label for="circulatingSupply" class="block text-sm font-medium mb-1">Circulating supply</label>
+            <input id="circulatingSupply" name="circulatingSupply" type="text" required class="w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="e.g. 500M or 1.2B" />
+            <p class="mt-1 text-xs text-gray-500">Use M for millions and B for billions. Examples: 750M, 1.5B.</p>
+          </div>
+
+          <div>
+            <label for="ath" class="block text-sm font-medium mb-1">ATH price (USD)</label>
+            <input id="ath" name="ath" type="number" inputmode="decimal" step="any" min="0" required class="w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="e.g. 3.25" />
+          </div>
+
+          <div>
+            <label for="currentPrice" class="block text-sm font-medium mb-1">Current price (USD)</label>
+            <input id="currentPrice" name="currentPrice" type="number" inputmode="decimal" step="any" min="0" required class="w-full rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500" placeholder="e.g. 0.85" />
+          </div>
+
+          <button type="submit" class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-white font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Calculate</button>
+        </form>
+      </section>
+
+      <section id="results" class="mt-8 hidden">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-lg p-4">
+            <div class="text-xs uppercase tracking-wide text-gray-500">Current market cap</div>
+            <div id="currentMarketCap" class="mt-1 text-xl font-semibold">$0</div>
+          </div>
+          <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-lg p-4">
+            <div class="text-xs uppercase tracking-wide text-gray-500">Required market cap at ATH</div>
+            <div id="requiredMarketCap" class="mt-1 text-xl font-semibold">$0</div>
+          </div>
+          <div class="bg-white shadow-sm ring-1 ring-gray-200 rounded-lg p-4 sm:col-span-2">
+            <div class="text-xs uppercase tracking-wide text-gray-500">Potential gain to ATH</div>
+            <div id="potentialGain" class="mt-1 text-xl font-semibold">0%</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-gray-600">The required market cap at ATH is computed as circulating supply × ATH. Percentage gain compares ATH to the current price.</p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
